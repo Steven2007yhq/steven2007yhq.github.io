@@ -63,27 +63,33 @@ math: true        # 需要 MathJax 时才加
 
 ## 部署
 
-推到 `main` 分支后由 GitHub Actions 构建，产物推到
-`Steven2007yhq/Steven2007yhq.github.io` 仓库的 `main` 分支，
-线上地址就是 <https://steven2007yhq.github.io/>。
+本仓库两个分支分工不同：
+
+| 分支 | 内容 |
+| --- | --- |
+| `source` | **Hugo 源码，平时改的就是这里** |
+| `main` | 构建产物，GitHub Pages 直接 serve 它，不要手动改 |
+
+往 `source` 推一次，GitHub Actions 就构建一次并把产物推到 `main`，
+线上地址 <https://steven2007yhq.github.io/> 随之更新。
+
+两个分支在同一个仓库里，用默认的 `GITHUB_TOKEN` 就能推，
+**不需要任何 Personal Access Token** —— 以前跨仓库部署时那个看不出原因的
+`git 128` 报错，根因就是 PAT 缺失，这套布局从源头上避开了它。
 
 站点地址由 `hugo.toml` 里的 `baseURL` 决定，workflow 不覆盖它。
 
-### 需要一个 PAT
+### 日常流程
 
-跨仓库推送用不了默认的 `GITHUB_TOKEN`，必须自己配一个：
+```bash
+git checkout source
+# 写文章、改模板…
+npm run build:css     # 改过模板里的 class 才需要
+git commit -am "..."
+git push              # 推完等 Actions 跑完即可
+```
 
-1. GitHub → Settings → Developer settings → Personal access tokens →
-   Fine-grained tokens → Generate new token
-2. Repository access 选 `Steven2007yhq/Steven2007yhq.github.io`，
-   Permissions 里把 **Contents** 设为 **Read and write**
-3. 回到本仓库 Settings → Secrets and variables → Actions → New repository secret，
-   名字填 `PERSONAL_TOKEN`，值粘贴刚才的 token
-
-这一步漏了的话，workflow 会在 “Check deploy token” 明确报错停下，
-而不是像以前那样抛一个看不出原因的 `git 128`。
-
-> token 有有效期，过期后部署会失败，按上面步骤重新生成即可。
+> 注意别在 `main` 上直接改东西，下次部署会被整个覆盖掉。
 
 ## 主题
 

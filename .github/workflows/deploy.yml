@@ -1,9 +1,13 @@
-name: Build and deploy to GitHub Pages
+name: Build and deploy
 
+# 这个仓库的布局：
+#   source 分支 = Hugo 源码（你平时改的就是这里）
+#   main   分支 = 构建产物，GitHub Pages 直接 serve 它
+# 两个分支在同一个仓库里，所以用默认的 GITHUB_TOKEN 就能推，不需要任何 PAT。
 on:
   push:
     branches:
-      - main
+      - source
   workflow_dispatch:
 
 # 连续推送时只保留最后一次部署
@@ -22,7 +26,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          # 不递归拉取子模块，避免权限问题
           submodules: false
 
       - name: Setup Hugo
@@ -51,25 +54,12 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: hugo --minify --gc --cleanDestinationDir
 
-      # 先确认 token 存在，否则 actions-gh-pages 会以 "git 128" 这种
-      # 看不出原因的报错失败（仓库历史上就是这么卡住的）。
-      - name: Check deploy token
-        run: |
-          if [ -z "${{ secrets.PERSONAL_TOKEN }}" ]; then
-            echo "::error::缺少 PERSONAL_TOKEN。请在 myblog 仓库 Settings → Secrets and variables → Actions"
-            echo "::error::新建 secret：名字 PERSONAL_TOKEN，值为一个对 Steven2007yhq.github.io 有 Contents: write 权限的 fine-grained PAT。"
-            exit 1
-          fi
-
-      # 正式站是用户主页，产物要推到另一个仓库，
-      # GITHUB_TOKEN 没有跨仓库写权限，只能用 PAT。
-      - name: Deploy to user page
+      - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
-          personal_token: ${{ secrets.PERSONAL_TOKEN }}
-          external_repository: Steven2007yhq/Steven2007yhq.github.io
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
           publish_branch: main
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
-          commit_message: 'deploy: ${{ github.repository }}@${{ github.sha }}'
+          commit_message: 'deploy: ${{ github.sha }}'
