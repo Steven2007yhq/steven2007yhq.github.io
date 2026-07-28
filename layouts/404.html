@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{/* 覆盖主题 404.html：文案改中文，回首页的链接由写死的 "/" 改成 relURL
+     （子路径部署时原来会跳到 steven2007yhq.github.io 根目录）。 */}}
+<main class="blob-stage">
+    <span class="blob blob-1" aria-hidden="true"></span>
+    <span class="blob blob-2" aria-hidden="true"></span>
+
+    <div class="px-4 py-24 mx-auto max-w-screen-sm text-center lg:py-32">
+        <h1 class="text-8xl font-black tracking-tight lg:text-9xl grad-text">404</h1>
+        <p class="mt-6 text-3xl font-bold tracking-tight text-gray-900 dark:text-white">这个页面不见了</p>
+        <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
+            链接可能过期了，或者我把文章挪了位置。回首页看看吧。
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center mt-10">
+            <a href="{{ "" | relURL }}" class="btn-grad">回首页</a>
+            <a href="{{ "posts/" | relURL }}" class="btn-ghost text-gray-800 dark:text-gray-200">看文章列表</a>
+        </div>
+    </div>
+</main>
+{{ end }}

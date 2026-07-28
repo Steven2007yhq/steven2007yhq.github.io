@@ -1,0 +1,65 @@
+{{/* 覆盖主题 post-tile.html。改动：
+     - 摘要原来只读 .Params.summary，文章没写这个字段就整块空白 —— 改成
+       description -> summary -> .Summary 逐级兜底
+     - 作者同理，回落到站点 author（原来卡片上作者名是空的）
+     - 阅读时长原来是 countwords/220，中文算出来是 "0 min read"；
+       开了 hasCJKLanguage 后按中文 400 字/分钟估算
+     - Tags: 字样改中文，标签用自定义胶囊样式（预编译 CSS 里没有 secondary 类） */}}
+{{ $summary := "" }}
+{{ with .Description }}{{ $summary = . }}
+{{ else }}{{ with .Params.summary }}{{ $summary = . }}
+{{ else }}{{ $summary = .Summary | plainify | truncate 110 }}{{ end }}{{ end }}
+
+{{ $words := countwords .Content }}
+{{ $minutes := math.Max 1 (math.Round (div (float $words) 400.0)) }}
+
+<article class="flex overflow-hidden flex-col h-full bg-white rounded-lg shadow-lg dark:bg-gray-900 lift">
+    {{ with .Params.featured_image }}
+    {{ with resources.Get . }}
+    {{ $resized := .Resize "500x webp q90" }}
+    <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ $resized.RelPermalink }}" class="object-cover w-full h-44" width="{{ $resized.Width }}" height="{{ $resized.Height }}"
+             loading="lazy" alt="" />
+    </a>
+    {{ end }}
+    {{ end }}
+
+    <div class="flex flex-col flex-1 p-6">
+        <div class="flex-1">
+            <a href="{{ .RelPermalink }}"
+               class="block text-xl font-black text-gray-900 dark:text-gray-100 hover:text-primary-600 dark:hover:text-primary-500">
+                {{ .Title }}
+            </a>
+            {{ with $summary }}
+            <p class="mt-3 text-base leading-relaxed text-gray-600 dark:text-gray-400">{{ . }}</p>
+            {{ end }}
+        </div>
+
+        {{ with .GetTerms "tags" }}
+        <div class="flex flex-wrap gap-2 items-center pt-5">
+            {{ range . }}
+            <a href="{{ .RelPermalink }}" class="bx-chip">#{{ .LinkTitle }}</a>
+            {{ end }}
+        </div>
+        {{ end }}
+
+        <div class="flex items-center pt-5 mt-5 border-t border-gray-200 dark:border-gray-800">
+            {{ with (.Params.authorimage | default .Site.Params.authorimage) }}
+            {{ with resources.Get . }}
+            {{ $a := .Resize "40x40 webp q75" }}
+            <img class="flex-shrink-0 w-10 h-10 rounded-full" src="{{ $a.RelPermalink }}" width="40" height="40" alt="" loading="lazy">
+            {{ end }}
+            {{ end }}
+            <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900 dark:text-gray-200">
+                    {{ .Params.author | default .Site.Params.author }}
+                </p>
+                <div class="flex space-x-1 text-sm text-gray-500 dark:text-gray-400">
+                    <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006年01月02日" }}</time>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>约 {{ $minutes }} 分钟</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>

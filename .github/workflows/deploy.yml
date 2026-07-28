@@ -1,10 +1,18 @@
-
-name: pages build and deployment
+name: Build and deploy to GitHub Pages
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+# 连续推送时只保留最后一次部署
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -18,16 +26,40 @@ jobs:
           submodules: false
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '0.161.1'
           extended: true
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # 重新生成 Tailwind 样式表。仓库里也提交了一份 assets/css/blog.built.css，
+      # 这一步是为了避免有人改了模板却忘了跑 npm run build:css，
+      # 导致新加的类没有对应样式、页面静默排版错乱。
+      - name: Build CSS
+        run: |
+          npm ci
+          npm run build:css
+
+      # 原来这一步写死了 --baseURL "https://steven2007yhq.github.io/"，
+      # 但 actions-gh-pages 是把产物发到本仓库(myblog)的 gh-pages 分支，
+      # 实际访问地址是 https://steven2007yhq.github.io/myblog/。
+      # 两者不一致，导致站内链接和静态资源全部指向站点根目录。
+      # 现在统一以 hugo.toml 的 baseURL 为准，这里不再覆盖。
       - name: Build
-        run: hugo --baseURL "https://steven2007yhq.github.io/" --minify
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --minify --gc --cleanDestinationDir
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
+          publish_branch: gh-pages
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'

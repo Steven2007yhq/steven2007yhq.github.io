@@ -1,0 +1,207 @@
+/* ===========================================================================
+   components.css —— 个人风格的组件样式
+   配色变量在 blog.src.css 的 @theme 里定义，这里只写组件本身。
+   =========================================================================== */
+
+/* --------------------------------------------------------------------------
+   品牌工具类
+   模板里反复出现的品牌配色组合，收成语义化的类，
+   免得每处都写一长串 bg-primary-600 hover:bg-primary-700 dark:... 
+   -------------------------------------------------------------------------- */
+.bx-bg        { background-color: var(--color-primary); }
+.bx-bg-2      { background-color: var(--color-secondary); }
+.bx-bg-soft   { background-color: rgba(108, 99, 255, .10); }
+.bx-bg-soft-2 { background-color: rgba(255, 101, 132, .12); }
+.bx-text      { color: var(--color-primary); }
+.bx-text-2    { color: var(--color-secondary); }
+.bx-border    { border-color: rgba(108, 99, 255, .25); }
+.bx-hover:hover      { background-color: var(--color-primary); color: #fff; }
+.bx-hover-2:hover    { background-color: var(--color-secondary); color: #fff; }
+.bx-link             { color: var(--color-primary); }
+.bx-link:hover       { color: var(--color-secondary); }
+.dark .bx-text       { color: var(--color-primary-300); }
+.dark .bx-link       { color: var(--color-primary-300); }
+.dark .bx-link:hover { color: var(--color-secondary-400); }
+
+/* 标签胶囊 */
+.bx-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem .6rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+  border-radius: 9999px;
+  background: rgba(108, 99, 255, .12);
+  color: var(--color-primary-700);
+  border: 1px solid rgba(108, 99, 255, .22);
+  transition: background-color .2s ease, color .2s ease;
+}
+.bx-chip:hover { background: var(--color-primary); color: #fff; }
+.dark .bx-chip { color: var(--color-primary-200); background: rgba(108, 99, 255, .16); }
+.dark .bx-chip:hover { background: var(--color-primary); color: #fff; }
+
+/* 渐变条页头 */
+.bx-header {
+  background: var(--brand-gradient);
+}
+
+/* --------------------------------------------------------------------------
+   滚动条（profile 上的细窄紫色滚动条）
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary-400); }
+html { scrollbar-color: var(--color-primary) transparent; scrollbar-width: thin; }
+
+/* --------------------------------------------------------------------------
+   渐变文字 / 渐变按钮
+   -------------------------------------------------------------------------- */
+.grad-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.btn-grad {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-gradient);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.btn-grad:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(108, 99, 255, .4);
+}
+
+.btn-ghost {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: 1.5px solid rgba(108, 99, 255, .5);
+  color: inherit;
+  transition: transform .3s ease, border-color .3s ease, color .3s ease;
+}
+.btn-ghost:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   英雄区的模糊色块（profile 首页的 blob）
+   -------------------------------------------------------------------------- */
+.blob-stage { position: relative; overflow: hidden; isolation: isolate; }
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .22;
+  pointer-events: none;
+  z-index: -1;
+  animation: blob-float 8s ease-in-out infinite;
+}
+.blob-1 { width: 460px; height: 460px; background: var(--color-primary);   top: -140px; left: -160px; }
+.blob-2 { width: 380px; height: 380px; background: var(--color-secondary); bottom: -120px; right: -110px; animation-delay: -4s; }
+.blob-3 { width: 280px; height: 280px; background: var(--color-teal-brand);      top: 45%;  left: 48%; animation-delay: -2s; }
+
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(30px, -30px) scale(1.05); }
+  66%      { transform: translate(-20px, 20px) scale(.95); }
+}
+
+/* 头像外圈的旋转渐变环 */
+.avatar-ring {
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-teal-brand));
+  animation: ring-spin 8s linear infinite;
+}
+.avatar-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--color-gray-900);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+}
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+
+/* 打字机光标 */
+.typewriter {
+  color: var(--color-secondary);
+  font-weight: 600;
+  border-right: 2px solid var(--color-secondary);
+  padding-right: 2px;
+}
+@keyframes caret-blink { 50% { border-color: transparent; } }
+.typewriter { animation: caret-blink .7s step-end infinite; }
+
+/* --------------------------------------------------------------------------
+   卡片悬停上浮（profile 的 .story-card / .game-card 手感）
+   -------------------------------------------------------------------------- */
+.lift {
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  border: 1px solid rgba(108, 99, 255, .15);
+}
+.lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(108, 99, 255, .18);
+  border-color: rgba(108, 99, 255, .35);
+}
+
+/* 文章标题上的渐变下划线 */
+.rule-grad {
+  height: 3px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--brand-gradient);
+}
+
+/* --------------------------------------------------------------------------
+   正文排版：中文行距、公式滚动
+   -------------------------------------------------------------------------- */
+.prose {
+  max-width: 72ch;          /* 中文比英文密，65ch 偏窄 */
+  line-height: 1.9;
+}
+.prose :is(h1, h2, h3, h4) { letter-spacing: .01em; }
+
+/* 长公式在手机上会撑破版面，让它自己横向滚动 */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .25rem 0;
+}
+mjx-container { max-width: 100%; }
+
+/* 代码块（highlight 用的是内联样式，这里只补圆角和滚动） */
+.prose pre, .highlight pre {
+  border-radius: .5rem;
+  overflow-x: auto;
+}
+
+/* 表格在窄屏上可横向滚动 */
+.prose table { display: block; overflow-x: auto; white-space: nowrap; }
+@media (min-width: 768px) {
+  .prose table { display: table; white-space: normal; }
+}
+
+/* --------------------------------------------------------------------------
+   减少动画偏好
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .avatar-ring, .typewriter { animation: none !important; }
+  .lift:hover, .btn-grad:hover, .btn-ghost:hover { transform: none; }
+}

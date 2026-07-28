@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{/* 主题没有 terms.html，/categories/ 和 /tags/ 这两个索引页会掉回 list.html，
+     于是每个「分类」被当成文章塞进文章卡片里渲染，日期显示成 0001年01月01日。
+     这里单独给分类/标签索引一个正经的模板。 */}}
+<main>
+    <header class="bx-header">
+        <div class="px-6 py-16 mx-auto max-w-5xl text-center">
+            <h1 class="text-4xl font-black text-white md:text-5xl">{{ .Title }}</h1>
+            <p class="mt-4 text-white/90">共 {{ len .Data.Terms }} 个</p>
+        </div>
+    </header>
+
+    <div class="px-4 py-16 mx-auto max-w-5xl sm:px-6 lg:px-8">
+        {{ if .Data.Terms }}
+        <div class="flex flex-wrap gap-3">
+            {{ range .Data.Terms.Alphabetical }}
+            <a href="{{ .Page.RelPermalink }}"
+               class="flex gap-2 items-center px-5 py-3 bg-white rounded-xl shadow dark:bg-gray-900 lift">
+                <span class="font-semibold text-gray-900 dark:text-gray-100">{{ .Page.LinkTitle }}</span>
+                <span class="px-2 text-sm rounded-full bx-bg-soft bx-text">{{ .Count }}</span>
+            </a>
+            {{ end }}
+        </div>
+        {{ else }}
+        <p class="text-center text-gray-500 dark:text-gray-400">还没有内容。</p>
+        {{ end }}
+    </div>
+</main>
+{{ end }}

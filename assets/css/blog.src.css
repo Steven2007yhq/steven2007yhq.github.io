@@ -1,0 +1,70 @@
+/* ===========================================================================
+   blog.src.css —— Tailwind 构建入口
+   ---------------------------------------------------------------------------
+   之前站点用的是主题里预编译好的 static/css/main.mju0ii4a.css。
+   那个文件是按「主题自带的模板」生成的，只包含主题当初用到的类；
+   一旦在自己的 layouts 里写了新的 Tailwind 类（哪怕只是 gap-6、object-cover），
+   样式表里根本没有对应规则，页面就会静默地排版错乱。
+
+   这里改成从项目根目录构建，@source 同时扫描项目和主题的模板，
+   产物 assets/css/blog.built.css 由 Hugo 负责压缩和加指纹。
+
+   改完样式后需要重新生成：  npm run build:css
+   =========================================================================== */
+
+/* 复用主题的 Tailwind 基础层与 prose 排版（里面已经 @import "tailwindcss"） */
+@import "../../themes/tailbliss/assets/css/main.css";
+
+/* 告诉 Tailwind 去哪里找类名 */
+@source "../../layouts";
+@source "../../themes/tailbliss/layouts";
+@source "../../content";
+
+/* ---------------------------------------------------------------------------
+   品牌配色：取自 personal-profile 的 #6c63ff / #ff6584 / #43e8d8
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-primary:     #6c63ff;
+  --color-primary-50:  #f1f0ff;
+  --color-primary-100: #e5e3ff;
+  --color-primary-200: #cecaff;
+  --color-primary-300: #afa8ff;
+  --color-primary-400: #8b82ff;
+  --color-primary-500: #6c63ff;
+  --color-primary-600: #5a4fe8;
+  --color-primary-700: #4a3fc4;
+  --color-primary-800: #3b329c;
+  --color-primary-900: #2f2a7a;
+  --color-primary-950: #1c1850;
+
+  /* 主题的 prose 样式直接引用了 indigo-*，一并对齐 */
+  --color-indigo-300: #afa8ff;
+  --color-indigo-400: #8b82ff;
+  --color-indigo-500: #6c63ff;
+  --color-indigo-600: #5a4fe8;
+
+  --color-secondary:     #ff6584;
+  --color-secondary-50:  #fff1f4;
+  --color-secondary-100: #ffe3e9;
+  --color-secondary-200: #ffc7d3;
+  --color-secondary-300: #ffb3c2;
+  --color-secondary-400: #ff8ba1;
+  --color-secondary-500: #ff6584;
+  --color-secondary-600: #ef4a6e;
+  --color-secondary-700: #c93a58;
+  --color-secondary-800: #a32f47;
+  --color-secondary-900: #7d2537;
+
+  --color-teal-brand: #43e8d8;
+
+  /* 深色底改成 profile 用的深蓝紫，而不是中性灰 */
+  --color-gray-900: #1a1a2e;   /* 卡片 / 页脚 */
+  --color-gray-950: #0f0f1a;   /* 页面底色 */
+}
+
+/* 供自定义组件使用 */
+:root {
+  --brand-gradient: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+@import "./components.css";

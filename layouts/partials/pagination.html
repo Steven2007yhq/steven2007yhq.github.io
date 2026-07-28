@@ -1,0 +1,42 @@
+{{/* 覆盖主题 pagination.html。原版有两个问题：
+     1. <nav> 里开了两个 <div> 只闭合了 0 个，HTML 结构是坏的
+     2. 每个页码是 <a class="page-item"><a href=...>N</a></a> —— a 嵌套 a 不合法，
+        浏览器会把它拆开，点击行为不可预期
+     这里重写成扁平的 <a> 列表，并补上 aria 标记。 */}}
+{{ $pag := .Paginator }}
+{{ if gt $pag.TotalPages 1 }}
+{{ $linkClass := "inline-flex items-center px-3 py-2 text-base font-medium rounded-lg bx-link bx-hover" }}
+<nav class="flex justify-center px-4 sm:px-0" aria-label="分页导航">
+    <div class="flex flex-wrap gap-1 justify-center items-center pt-4 border-t-2 border-primary-300">
+        {{ if and (ne $pag.PageNumber 1) (ne $pag.PageNumber 2) }}
+        <a href="{{ $pag.First.URL }}" rel="first" class="{{ $linkClass }}">« 首页</a>
+        {{ end }}
+
+        {{ if $pag.HasPrev }}
+        <a href="{{ $pag.Prev.URL }}" rel="prev" class="{{ $linkClass }}">‹ 上一页</a>
+        {{ end }}
+
+        {{ $dotted := false }}
+        {{ range $pag.Pagers }}
+            {{ if eq . $pag }}
+            <span class="inline-flex items-center px-3 py-2 text-base font-black text-white rounded-lg bx-bg" aria-current="page">{{ .PageNumber }}</span>
+            {{ $dotted = false }}
+            {{ else if and (ge .PageNumber (sub $pag.PageNumber 2)) (le .PageNumber (add $pag.PageNumber 2)) }}
+            <a href="{{ .URL }}" class="{{ $linkClass }}" aria-label="第 {{ .PageNumber }} 页">{{ .PageNumber }}</a>
+            {{ $dotted = false }}
+            {{ else if not $dotted }}
+            <span class="inline-flex items-center px-2 py-2 text-base text-gray-400" aria-hidden="true">…</span>
+            {{ $dotted = true }}
+            {{ end }}
+        {{ end }}
+
+        {{ if $pag.HasNext }}
+        <a href="{{ $pag.Next.URL }}" rel="next" class="{{ $linkClass }}">下一页 ›</a>
+        {{ end }}
+
+        {{ if and (ne $pag.PageNumber $pag.TotalPages) (ne $pag.PageNumber (sub $pag.TotalPages 1)) }}
+        <a href="{{ $pag.Last.URL }}" rel="last" class="{{ $linkClass }}">末页 »</a>
+        {{ end }}
+    </div>
+</nav>
+{{ end }}
