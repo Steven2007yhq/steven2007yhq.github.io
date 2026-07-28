@@ -1,7 +1,6 @@
-# 站点部署在 GitHub Pages 的项目页下（仓库名 myblog），结尾的斜杠不能省略。
-# 若以后改用用户主页仓库 steven2007yhq.github.io，只改这一行即可，
-# 其它地方不用动（模板已全部改成相对链接）。
-baseURL = "https://steven2007yhq.github.io/myblog/"
+# 正式站是用户主页 steven2007yhq.github.io，结尾的斜杠不能省略。
+# 模板里的站内路径全部走 relURL，所以换地址只需要改这一行。
+baseURL = "https://steven2007yhq.github.io/"
 
 title = "Steve 的博客"
 theme = "tailbliss"

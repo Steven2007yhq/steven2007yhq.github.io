@@ -2,7 +2,7 @@
 
 袁华卿 (Steve) 的个人博客，Hugo + TailBliss（已按 [personal-profile](https://github.com/Steven2007yhq/personal-profile) 的视觉风格改过）。
 
-线上地址：<https://steven2007yhq.github.io/myblog/>
+线上地址：<https://steven2007yhq.github.io/>
 
 ## 本地开发
 
@@ -63,11 +63,27 @@ math: true        # 需要 MathJax 时才加
 
 ## 部署
 
-推到 `main` 分支后由 GitHub Actions 自动构建并发布到 `gh-pages` 分支。
+推到 `main` 分支后由 GitHub Actions 构建，产物推到
+`Steven2007yhq/Steven2007yhq.github.io` 仓库的 `main` 分支，
+线上地址就是 <https://steven2007yhq.github.io/>。
 
-站点地址由 `hugo.toml` 里的 `baseURL` 决定，workflow 不再覆盖它。
-如果以后换成用户主页仓库（`steven2007yhq.github.io`），
-只需要把 `baseURL` 改成 `https://steven2007yhq.github.io/`。
+站点地址由 `hugo.toml` 里的 `baseURL` 决定，workflow 不覆盖它。
+
+### 需要一个 PAT
+
+跨仓库推送用不了默认的 `GITHUB_TOKEN`，必须自己配一个：
+
+1. GitHub → Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token
+2. Repository access 选 `Steven2007yhq/Steven2007yhq.github.io`，
+   Permissions 里把 **Contents** 设为 **Read and write**
+3. 回到本仓库 Settings → Secrets and variables → Actions → New repository secret，
+   名字填 `PERSONAL_TOKEN`，值粘贴刚才的 token
+
+这一步漏了的话，workflow 会在 “Check deploy token” 明确报错停下，
+而不是像以前那样抛一个看不出原因的 `git 128`。
+
+> token 有有效期，过期后部署会失败，按上面步骤重新生成即可。
 
 ## 主题
 

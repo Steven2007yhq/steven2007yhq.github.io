@@ -45,21 +45,31 @@ jobs:
           npm ci
           npm run build:css
 
-      # 原来这一步写死了 --baseURL "https://steven2007yhq.github.io/"，
-      # 但 actions-gh-pages 是把产物发到本仓库(myblog)的 gh-pages 分支，
-      # 实际访问地址是 https://steven2007yhq.github.io/myblog/。
-      # 两者不一致，导致站内链接和静态资源全部指向站点根目录。
-      # 现在统一以 hugo.toml 的 baseURL 为准，这里不再覆盖。
+      # baseURL 以 hugo.toml 为唯一来源，这里不覆盖。
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
         run: hugo --minify --gc --cleanDestinationDir
 
-      - name: Deploy
+      # 先确认 token 存在，否则 actions-gh-pages 会以 "git 128" 这种
+      # 看不出原因的报错失败（仓库历史上就是这么卡住的）。
+      - name: Check deploy token
+        run: |
+          if [ -z "${{ secrets.PERSONAL_TOKEN }}" ]; then
+            echo "::error::缺少 PERSONAL_TOKEN。请在 myblog 仓库 Settings → Secrets and variables → Actions"
+            echo "::error::新建 secret：名字 PERSONAL_TOKEN，值为一个对 Steven2007yhq.github.io 有 Contents: write 权限的 fine-grained PAT。"
+            exit 1
+          fi
+
+      # 正式站是用户主页，产物要推到另一个仓库，
+      # GITHUB_TOKEN 没有跨仓库写权限，只能用 PAT。
+      - name: Deploy to user page
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          personal_token: ${{ secrets.PERSONAL_TOKEN }}
+          external_repository: Steven2007yhq/Steven2007yhq.github.io
           publish_dir: ./public
-          publish_branch: gh-pages
+          publish_branch: main
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
+          commit_message: 'deploy: ${{ github.repository }}@${{ github.sha }}'
