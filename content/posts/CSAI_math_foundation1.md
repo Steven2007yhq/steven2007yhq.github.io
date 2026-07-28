@@ -1,22 +1,24 @@
 ---
-title: "CSAI_math_foundation : Generalized Inverse Matrices(广义逆矩阵)"
+title: "广义逆矩阵与 Moore-Penrose 伪逆"
 date: 2026-05-29
+lastmod: 2026-05-29
 draft: false
-tags: ["数学基础", "稀疏编码", "学习笔记"]
+author: "袁华卿 (Steve)"
+description: "从左逆、右逆讲到秩亏矩阵的广义逆，再到 Moore-Penrose 伪逆的四条约束，以及它在稀疏编码里怎么用。"
+tags: ["数学基础", "稀疏编码", "学习笔记", "线性代数"]
 categories: ["学习笔记"]
 math: true
 ---
-# CSAI_math_foundation : Generalized Inverse Matrices(广义逆矩阵)
-******************
+
 ## 广义逆矩阵
 满足$LA=I$,但不满足$AL=I$的矩阵$L$称为矩阵$A$的左逆矩阵(n>=m possible)，反之有右逆矩阵(n<=m possible).
 
-考查 $n>m$ 且 $A$ 具有满列秩 ($\text{rank } A = m$) 的情况。此时，$m \times m$ 矩阵 $A^T A$ 是可逆的，容易验证 $L = (A^T A)^{-1} A^T$ 满足 $LA = I$，这种左逆矩阵是唯一确定的，常称为**左伪逆矩阵**。
+考查 $n \gt m$ 且 $A$ 具有满列秩 ($\text{rank } A = m$) 的情况。此时，$m \times m$ 矩阵 $A^T A$ 是可逆的，容易验证 $L = (A^T A)^{-1} A^T$ 满足 $LA = I$，这种左逆矩阵是唯一确定的，常称为**左伪逆矩阵**。
 
-考查 $n<m$ 且 $A$ 具有满行秩 ($\text{rank } A = n$) 的情况。此时，$n \times n$ 矩阵 $AA^T$ 是可逆的，容易验证 $R = A^T (AA^T)^{-1}$ 满足 $AR = I$，这种右逆矩阵是唯一确定的，常称为**右伪逆矩阵**。
+考查 $n \lt m$ 且 $A$ 具有满行秩 ($\text{rank } A = n$) 的情况。此时，$n \times n$ 矩阵 $AA^T$ 是可逆的，容易验证 $R = A^T (AA^T)^{-1}$ 满足 $AR = I$，这种右逆矩阵是唯一确定的，常称为**右伪逆矩阵**。
 
 
-考虑一个 $n \times m$ 维的秩亏缺矩阵 $A$，满足 $\text{rank}(A) < \min\{m, n\}$。
+考虑一个 $n \times m$ 维的秩亏缺矩阵 $A$，满足 $\text{rank}(A) \lt \min\{m, n\}$。
 $n \times m$ 维秩亏缺矩阵的逆矩阵称为**广义逆矩阵**，它是一个 $m \times n$ 矩阵。令 $A^-$ 表示 $A$ 的广义逆矩阵。
 
 无论 $A^- A = I_{m \times m}$ 还是 $A A^- = I_{n \times n}$ 都不可能成立，因此需要用三个矩阵的乘积来定义秩亏矩阵的逆。
@@ -65,14 +67,14 @@ $ Ax=b $
 \phi = x^T A^T A x - x^T A^T b - b^T A x + b^T b\\
 \frac{d\phi}{dx} = 0 = 2A^T A x - 2A^T b$
 $A^{T}Ax = A^{T}b$
-情形一：超定方程 ($n>m$) 满列秩，即 $\text{rank}(A)=m$
+情形一：超定方程 ($n \gt m$) 满列秩，即 $\text{rank}(A)=m$
 
 由于 $A^T A$ 非奇异，所以方程有唯一解
 \[
 x_{\text{LS}} = (A^T A)^{-1} A^T b
 \]
 
-情形二：超定方程 ($n>m$) 秩亏缺，即 $\text{rank}(A)<m$
+情形二：超定方程 ($n \gt m$) 秩亏缺，即 $\text{rank}(A) \lt m$
 \[
 x_{\text{LS}} = (A^T A)^\dagger A^T b
 \]

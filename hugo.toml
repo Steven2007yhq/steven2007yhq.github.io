@@ -1,13 +1,176 @@
-baseURL = "http://localhost:1313/"
-locale = "zh-CN"
+# 站点部署在 GitHub Pages 的项目页下（仓库名 myblog），结尾的斜杠不能省略。
+# 若以后改用用户主页仓库 steven2007yhq.github.io，只改这一行即可，
+# 其它地方不用动（模板已全部改成相对链接）。
+baseURL = "https://steven2007yhq.github.io/myblog/"
+
 title = "Steve 的博客"
 theme = "tailbliss"
 
-# 必须开启，否则主题的动态功能无法正常加载
-buildDrafts = true
+# locale 本身是对的（Hugo 0.158 起用 locale，languageCode 已废弃），
+# 但光有 locale 不够：模板里的 .Language.Lang 取的是 defaultContentLanguage，
+# 没配就一直回落到 en —— 所以之前 <html lang> 始终是 "en"。
+locale = "zh-CN"
+defaultContentLanguage = "zh"
+
+# 中文不靠空格分词，不开这个字数统计和摘要截断都是错的
+#（首页原来会显示 "0 min read"）。
+hasCJKLanguage = true
+
+enableEmoji = true
+enableRobotsTXT = true
+summaryLength = 70
+
+# 原来这里是 buildDrafts = true，注释说「不开主题动态功能不加载」——
+# 这个说法不成立，buildDrafts 只会让草稿被发布出去，已移除。
+
+[pagination]
+  pagerSize = 9
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.goldmark.extensions]
+    # 智能标点会把公式里的引号、减号换成 &rsquo; &mdash; 之类的实体，关掉。
+    [markup.goldmark.extensions.typographer]
+      disable = true
+    # 数学公式必须原样透传：否则 \[ \] \{ \} 的反斜杠会被 Markdown 吃掉，
+    # MathJax 永远匹配不到行间公式（原来行间公式全渲染成了光秃秃的方括号）。
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block  = [['$$', '$$'], ['\[', '\]']]
+        inline = [['$', '$'], ['\(', '\)']]
+  [markup.highlight]
+    style = "github-dark"
+    noClasses = true
+    tabWidth = 4
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
 
 [params]
-  # 基础个人信息
-  author = "Steve"
-  description = "我的个人学习与技术博客"
+  author = "袁华卿 (Steve)"
+  authorimage = "images/global/author.webp"
+  og_image = "images/og-images/featured-img-placeholder.png"
 
+  moto = "写代码，也把它写下来"
+  description = "袁华卿 (Steve) 的个人博客 —— 记录数学、算法与 Web 开发的学习笔记和项目复盘。"
+
+  # 主页英雄区（对应个人主页上的打字机效果）
+  hero_greeting = "Hello, I'm"
+  hero_name = "袁华卿"
+  hero_roles = ["Developer", "Designer", "Creator"]
+
+  email = "steven2007yhq@163.com"
+  github = "https://github.com/Steven2007yhq"
+  profile_site = "https://github.com/Steven2007yhq/personal-profile"
+
+  disable_theme_toggle = false
+  newsletter_signup = true
+
+  [params.p1]
+    heading = "关于我"
+    image = "images/pages/our-mission.png"
+    [[params.p1.content]]
+      text = "我是袁华卿，朋友们叫我 Steve。编程这条路是从纯粹的好奇心开始的 —— 从写下第一个简陋的 HTML 页面，到独立做出一个跑得起来的完整交互项目，每一步都是探索，也都是成长。"
+    [[params.p1.content]]
+      text = "真正推着我往前走的，是「做出有意义的东西」这件事本身：好看的、好用的、能解决真实问题的数字体验。我喜欢把脑子里的想法用代码变成现实，也逼自己每天学一点新东西。"
+    [[params.p1.content]]
+      text = "写代码之外，我喜欢琢磨问题、把学到的东西分享出去，也常花时间在一些没什么用但很好玩的副项目上 —— 俄罗斯方块、弹珠台、反应力测试，都是这么来的。"
+
+  [params.p2]
+    heading = "这里会写些什么"
+    image = "images/pages/hacktoberfest.jpg"
+    [[params.p2.content]]
+      text = "博客主要放三类东西：数学与机器学习的基础笔记（线性代数、矩阵论、稀疏编码这些啃起来费劲但绕不开的部分）、做项目时踩过的坑和排查过程、以及一些关于工具链和前端实现的碎片记录。"
+    [[params.p2.content]]
+      text = "笔记大多是写给未来的自己看的，所以我会把推导过程写全，而不是只留一个结论。如果它顺便帮到了你，那就更好了。"
+
+  [params.p3]
+    heading = "常用的工具"
+    [[params.p3.content]]
+      text = "日常在 C++ / Python / JavaScript 之间来回切换：用 Hugo 写博客，用 Flask 搭小站点，用 Tailwind 收拾样式，用 MathJax 排公式。工具本身不重要，能把想法做出来才重要。"
+    [[params.p3.links]]
+      text = "去 GitHub 看看我的项目"
+      url = "https://github.com/Steven2007yhq?tab=repositories"
+
+  [params.p4]
+    heading = "最新文章"
+    [[params.p4.content]]
+      text = "学习笔记、项目复盘，以及一些随手记下的想法。"
+
+  [params.p5]
+    heading = "聊两句？"
+    [[params.p5.content]]
+      text = "对文章里的内容有疑问、发现我写错了，或者想一起做点什么 —— 都欢迎直接找我。"
+
+  [params.social_media]
+    [params.social_media.github]
+      enabled = true
+      url = "https://github.com/Steven2007yhq"
+    # 下面这些账号目前没有，保持关闭。
+    # 主题自带的配置里它们默认是开着的，所以页脚一直挂着主题作者 nusserstudios 的社交链接。
+    [params.social_media.linkedin]
+      enabled = false
+      url = ""
+    [params.social_media.facebook]
+      enabled = false
+      url = ""
+    [params.social_media.instagram]
+      enabled = false
+      url = ""
+    [params.social_media.twitter]
+      enabled = false
+      url = ""
+    [params.social_media.bluesky]
+      enabled = false
+      url = ""
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 40
+  [[menu.main]]
+    identifier = "contact"
+    name = "联系"
+    url = "/contact/"
+    weight = 50
+
+  [[menu.footer]]
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+    weight = 10
+  [[menu.footer]]
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+    weight = 20
+  [[menu.footer]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 30
+  [[menu.footer]]
+    identifier = "contact"
+    name = "联系"
+    url = "/contact/"
+    weight = 40

@@ -1,0 +1,47 @@
+{{/* 覆盖主题 nav.html。改动：
+     - href="/" 和 logo 路径改成 relURL（子路径部署下原来会跳到站点根，直接 404）
+     - 移除 dropdown 分支（配置里已经没有 dropdown 菜单了）
+     - 站名用 profile 上的渐变文字；去掉 uppercase（中文站名用不上）
+     - 当前页高亮 */}}
+<div class="top-0 z-50 w-full border-b bg-gray-950 md:sticky border-b-stone-200/10">
+    <div x-data="{ open: false }" class="flex flex-col px-4 mx-auto max-w-screen-xl md:items-center md:justify-between md:flex-row md:px-6 lg:px-8">
+        <div class="flex flex-row justify-between items-center p-4">
+            <a href="{{ "" | relURL }}" class="flex items-center text-gray-100 group" aria-label="{{ .Site.Title }}">
+                <img src="{{ "images/site-logo.svg" | relURL }}" width="36" height="36"
+                     class="w-9 h-9 transition-opacity group-hover:opacity-60" alt="" />
+                <span class="ml-3 text-xl font-black tracking-tight grad-text">{{ .Site.Title }}</span>
+            </a>
+            <button class="p-1 text-gray-200 rounded-lg md:hidden focus:outline-none focus:ring-2 focus:ring-primary-500"
+                    @click="open = !open" :aria-expanded="open" aria-label="打开导航菜单" aria-controls="menuItems">
+                <svg fill="currentColor" viewBox="0 0 20 20" class="w-6 h-6">
+                    <path x-show="!open" fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                    <path x-show="open" x-cloak fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                </svg>
+            </button>
+        </div>
+        <nav id="menuItems" x-cloak :class="{'flex': open, 'hidden': !open}"
+             class="flex-col flex-grow hidden pb-4 text-gray-200 md:pb-0 md:flex md:justify-end md:flex-row md:items-center">
+            {{ $current := . }}
+            {{ range site.Menus.main }}
+            {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+            <a class="px-4 py-2 mt-2 text-sm font-semibold rounded-lg transition-colors md:mt-0 md:ml-2 bx-hover {{ if $active }}text-white bx-bg{{ end }}"
+               href="{{ .URL | relLangURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{ end }}
+
+            <a class="px-4 py-2 mt-2 text-sm font-semibold rounded-lg transition-colors md:mt-0 md:ml-2 bx-hover-2"
+               href="{{ .Site.Params.github }}" rel="me noopener" target="_blank">GitHub</a>
+
+            {{ if not .Site.Params.Disable_theme_toggle }}
+            <button id="theme-toggle" type="button" aria-label="切换深色 / 浅色模式"
+                    class="p-2 mt-2 text-sm text-gray-400 rounded-lg transition-colors md:mt-0 md:ml-2 hover:text-white hover:bg-primary-600 focus:outline-none focus:ring-primary-300">
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </button>
+            {{ end }}
+        </nav>
+    </div>
+</div>

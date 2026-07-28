@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{/* 覆盖主题 list.html。改动：
+     - 标题去掉 capitalize（中文用不到，英文标题会被改写）
+     - 页眉换成品牌渐变，并显示该分类/标签下的文章数
+     - 列表为空时给出提示，而不是一片空白 */}}
+<main>
+    <header class="bx-header">
+        <div class="px-6 py-16 mx-auto max-w-5xl text-center">
+            <h1 class="text-4xl font-black text-white md:text-5xl">{{ .Title }}</h1>
+            {{ with .Paginator.TotalNumberOfElements }}
+            <p class="mt-4 text-white/90">共 {{ . }} 篇</p>
+            {{ end }}
+        </div>
+    </header>
+
+    {{ with .Content }}
+    <div class="px-6 mx-auto mt-10 max-w-3xl prose dark:text-white">{{ . }}</div>
+    {{ end }}
+
+    <div class="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        {{ if .Paginator.Pages }}
+        <div class="grid gap-6 mt-12 md:grid-cols-2 lg:grid-cols-3">
+            {{ range .Paginator.Pages }}
+            {{ partial "post-tile.html" . }}
+            {{ end }}
+        </div>
+        {{ else }}
+        <p class="mt-16 text-center text-gray-500 dark:text-gray-400">这里还没有内容。</p>
+        {{ end }}
+    </div>
+
+    <div class="mx-auto my-16 max-w-4xl">
+        {{ partial "pagination.html" . }}
+    </div>
+</main>
+{{ end }}

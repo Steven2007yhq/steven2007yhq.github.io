@@ -1,0 +1,20 @@
+# Hugo 构建产物 —— 由 GitHub Actions 生成并推到 gh-pages 分支，不要提交进来
+/public/
+/.hugo_build.lock
+
+# Hugo 资源缓存
+/resources/_gen/
+
+# Node
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Tailwind 构建产物由 CI 重新生成，但也提交一份，方便不装 node 时直接 hugo server
+# （不要忽略 assets/css/blog.built.css）

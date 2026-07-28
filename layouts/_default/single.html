@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{/* 覆盖主题 single.html。改动：
+     - 标题上的 capitalize 会把英文标题强行变成首字母大写（"CSAI_math_foundation" 被改写），去掉
+     - 补上日期、作者、标签、阅读时长 —— 原版文章页什么元信息都没有
+     - 页眉换成品牌渐变
+     - 加上一句 <span class="py-96"> 那种没有意义的包裹已移除
+     - 底部加上一页/下一页 */}}
+{{ $words := countwords .Content }}
+{{ $minutes := math.Max 1 (math.Round (div (float $words) 400.0)) }}
+<article>
+    <header class="bx-header">
+        <div class="px-6 py-16 mx-auto max-w-5xl text-center">
+            <h1 class="text-4xl font-black text-white md:text-5xl">{{ .Title }}</h1>
+
+            <div class="flex flex-wrap gap-x-3 gap-y-1 justify-center mt-6 text-sm text-white/90">
+                <span>{{ .Params.author | default .Site.Params.author }}</span>
+                <span aria-hidden="true">&middot;</span>
+                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006年01月02日" }}</time>
+                <span aria-hidden="true">&middot;</span>
+                <span>约 {{ $minutes }} 分钟</span>
+                {{ with .GetTerms "categories" }}
+                <span aria-hidden="true">&middot;</span>
+                <span>{{ range $i, $c := . }}{{ if $i }}、{{ end }}{{ $c.LinkTitle }}{{ end }}</span>
+                {{ end }}
+            </div>
+        </div>
+    </header>
+
+    {{ with .Params.featured_image }}
+    {{ with resources.Get . }}
+    <div class="px-6 mx-auto mt-8 max-w-5xl">
+        {{ $small := (.Resize "400x webp q80").RelPermalink }}
+        {{ $medium := (.Resize "800x webp q80").RelPermalink }}
+        {{ $large := (.Resize "1500x webp q80").RelPermalink }}
+        <img src="{{ $large }}"
+             srcset="{{ $small }} 400w, {{ $medium }} 800w, {{ $large }} 1500w"
+             sizes="(max-width: 768px) 100vw, 1024px"
+             class="object-cover w-full rounded-lg shadow-lg" alt="" />
+    </div>
+    {{ end }}
+    {{ end }}
+
+    <div class="px-6 pt-10 pb-10 mx-auto prose dark:text-white">
+        {{ .Content }}
+    </div>
+
+    {{ with .GetTerms "tags" }}
+    <div class="flex flex-wrap gap-2 px-6 pb-10 mx-auto max-w-3xl">
+        {{ range . }}
+        <a href="{{ .RelPermalink }}" class="bx-chip">#{{ .LinkTitle }}</a>
+        {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if or .PrevInSection .NextInSection }}
+    <nav class="grid gap-4 px-6 pb-20 mx-auto max-w-3xl sm:grid-cols-2" aria-label="上下篇导航">
+        {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" class="p-5 bg-white rounded-lg shadow dark:bg-gray-900 lift">
+            <span class="text-sm bx-text">&larr; 上一篇</span>
+            <span class="block mt-1 font-semibold text-gray-900 dark:text-gray-100">{{ .Title }}</span>
+        </a>
+        {{ end }}
+        {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}" class="p-5 bg-white rounded-lg shadow dark:bg-gray-900 sm:text-right lift">
+            <span class="text-sm bx-text">下一篇 &rarr;</span>
+            <span class="block mt-1 font-semibold text-gray-900 dark:text-gray-100">{{ .Title }}</span>
+        </a>
+        {{ end }}
+    </nav>
+    {{ end }}
+</article>
+{{ end }}

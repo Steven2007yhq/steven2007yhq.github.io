@@ -1,0 +1,51 @@
+{{/* 覆盖主题的 head.html。
+     主要改动：所有站内路径由写死的 /xxx 改成 relURL，
+     否则站点部署在 /myblog/ 子路径下时 favicon、logo、CSS 全部 404。 */}}
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "favicon/apple-touch-icon.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon/favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon/favicon-16x16.png" | relURL }}">
+<link rel="manifest" href="{{ "favicon/site.webmanifest" | relURL }}">
+<link rel="mask-icon" href="{{ "favicon/safari-pinned-tab.svg" | relURL }}" color="#6c63ff">
+<meta name="msapplication-TileColor" content="#6c63ff">
+<meta name="theme-color" content="#6c63ff">
+{{ partial "meta" . }}
+
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+{{ end }}
+
+{{/* DNS prefetch / preconnect */}}
+<link href="https://cdn.jsdelivr.net" rel="dns-prefetch">
+<link href="https://cdn.jsdelivr.net" rel="preconnect" crossorigin="anonymous">
+
+{{/* 首页英雄区现在是纯 CSS 的头像环，不再需要预加载主题那张火箭图 */}}
+<link href="{{ "images/site-logo.svg" | relURL }}" rel="preload" as="image" fetchpriority="high">
+
+{{/* Alpine 初始化前隐藏 x-cloak 元素，避免移动端菜单闪一下 */}}
+<style>
+  [x-cloak] { display: none !important; }
+</style>
+
+<script>
+  // 放在 head 里内联执行，避免深色模式闪白
+  if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark')
+  }
+</script>
+
+{{/* CSS：原来是读 static/css/main.*.css —— 那是主题按「自己的模板」预编译的产物，
+     项目 layouts 里新写的 Tailwind 类不在里面，页面会静默排版错乱。
+     现在改用项目自己构建的 assets/css/blog.built.css（npm run build:css 生成），
+     由 Hugo 负责压缩和指纹，缓存失效也就跟着内容走了。 */}}
+{{ with resources.Get "css/blog.built.css" }}
+  {{ $styles := . }}
+  {{ if hugo.IsProduction }}{{ $styles = $styles | minify | fingerprint }}{{ end }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}"{{ with $styles.Data.Integrity }} integrity="{{ . }}"{{ end }} />
+{{ else }}
+  {{ errorf "找不到 assets/css/blog.built.css，请先运行 npm run build:css" }}
+{{ end }}

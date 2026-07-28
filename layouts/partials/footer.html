@@ -1,0 +1,66 @@
+{{/* 覆盖主题 footer.html。改动：
+     - 社交图标由配置驱动，不再写死主题作者的账号
+       （主题自带的 hugo.yaml 里 social_media 默认全开，站点没覆盖就一直显示 nusserstudios）
+     - 菜单链接 absLangURL -> relLangURL，子路径部署才正确
+     - 版权行换成本人信息，主题署名保留为一句诚实的 credit */}}
+<footer class="bg-gray-900">
+    <div class="overflow-hidden px-4 py-12 mx-auto max-w-md sm:max-w-3xl sm:px-6 lg:max-w-7xl lg:px-8">
+        <nav class="flex flex-wrap justify-center -mx-5 -my-2" aria-label="页脚导航">
+            {{ range site.Menus.footer }}
+            <div class="px-5 py-2">
+                <a href="{{ .URL | relLangURL }}" class="text-base text-gray-400 hover:text-white">{{ .Name }}</a>
+            </div>
+            {{ end }}
+        </nav>
+
+        <div class="flex justify-center mt-8 space-x-6">
+            {{ with .Site.Params.social_media.github }}{{ if .enabled }}
+            <a href="{{ .url }}" rel="me noopener" target="_blank" class="text-gray-400 hover:text-white">
+                <span class="sr-only">GitHub</span>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+            </a>
+            {{ end }}{{ end }}
+
+            {{ with .Site.Params.email }}
+            <a href="mailto:{{ . }}" class="text-gray-400 hover:text-white">
+                <span class="sr-only">Email</span>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+                    <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+                </svg>
+            </a>
+            {{ end }}
+
+            {{ with .OutputFormats.Get "rss" }}
+            <a href="{{ .Permalink }}" class="text-gray-400 hover:text-white">
+                <span class="sr-only">RSS</span>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3.75 3a.75.75 0 00-.75.75v.5c0 .414.336.75.75.75 8.284 0 15 6.716 15 15 0 .414.336.75.75.75h.5a.75.75 0 00.75-.75C20.75 10.902 12.598 3 3.75 3z" />
+                    <path d="M3 8.75a.75.75 0 01.75-.75c6.213 0 11.25 5.037 11.25 11.25a.75.75 0 01-.75.75h-.5a.75.75 0 01-.75-.75A9.25 9.25 0 003.75 10a.75.75 0 01-.75-.75v-.5z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                </svg>
+            </a>
+            {{ end }}
+        </div>
+
+        <p class="mt-8 text-base text-center text-gray-400">
+            &copy; {{ now.Format "2006" }} {{ .Site.Params.author | default .Site.Title }}
+        </p>
+        <p class="mt-2 text-sm text-center text-gray-500">
+            由 <a href="https://gohugo.io/" class="hover:text-gray-300" rel="noopener" target="_blank">Hugo</a> 驱动，
+            主题基于 <a href="https://github.com/nusserstudios/tailbliss" class="hover:text-gray-300" rel="noopener" target="_blank">TailBliss</a>（Apache-2.0）修改
+        </p>
+    </div>
+</footer>
+
+{{ if not .Site.Params.Disable_theme_toggle }}
+{{ with resources.Get "js/darkmode.js" }}
+{{ $js := . | js.Build }}
+{{ if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+<script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}
+{{ end }}
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js" crossorigin="anonymous"></script>
