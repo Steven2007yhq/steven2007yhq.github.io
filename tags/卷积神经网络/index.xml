@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>卷积神经网络 on Steve 的博客</title><link>https://steven2007yhq.github.io/tags/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/</link><description>Recent content in 卷积神经网络 on Steve 的博客</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Tue, 25 Aug 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://steven2007yhq.github.io/tags/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/index.xml" rel="self" type="application/rss+xml"/><item><title>从滑动窗口到 LeNet：卷积神经网络入门</title><link>https://steven2007yhq.github.io/posts/cnn-from-convolution-to-lenet/</link><pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate><guid>https://steven2007yhq.github.io/posts/cnn-from-convolution-to-lenet/</guid><description>&lt;p&gt;如果把一张图片直接拉平成向量再交给多层感知机，模型会遇到两个问题：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;空间关系消失了。&lt;/strong&gt; 原本相邻的像素在向量里只剩下一个下标，模型并不知道“邻近”有什么特殊意义。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;参数数量迅速膨胀。&lt;/strong&gt; 一张百万像素的图片连接到 1000 个隐藏单元，仅一层就需要约十亿个权重。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;卷积神经网络（Convolutional Neural Network，CNN）的关键不是“多加一种层”，而是把图像的结构写进模型：
+局部像素更可能共同组成纹理或轮廓，同一种特征也可能出现在图片的任何位置。&lt;/p&gt;</description></item></channel></rss>
