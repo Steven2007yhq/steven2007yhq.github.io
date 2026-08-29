@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>量子力学 on Steve 的博客</title><link>https://steven2007yhq.github.io/tags/%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6/</link><description>Recent content in 量子力学 on Steve 的博客</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Sat, 29 Aug 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://steven2007yhq.github.io/tags/%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6/index.xml" rel="self" type="application/rss+xml"/><item><title>从薛定谔方程到一维量子谐振子：推导与知识点</title><link>https://steven2007yhq.github.io/posts/schrodinger-equation-to-1d-harmonic-oscillator/</link><pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate><guid>https://steven2007yhq.github.io/posts/schrodinger-equation-to-1d-harmonic-oscillator/</guid><description>&lt;p&gt;初看薛定谔方程，它把复数、概率、偏微分和能量算符都压进了同一个式子：&lt;/p&gt;
+\[
+i\hbar\frac{\partial \Psi(\mathbf r,t)}{\partial t}
+{}={}
+\left[-\frac{\hbar^2}{2m}\nabla^2+V(\mathbf r,t)\right]
+\Psi(\mathbf r,t).
+\]&lt;p&gt;但它的核心意思并不复杂：&lt;strong&gt;当前的量子态和系统的能量规则，共同决定下一时刻的量子态。&lt;/strong&gt; 本文从各个符号的含义开始，沿着下面这条路线逐步推导：&lt;/p&gt;</description></item></channel></rss>

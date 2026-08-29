@@ -3,5 +3,4 @@
 &lt;li&gt;&lt;strong&gt;空间关系消失了。&lt;/strong&gt; 原本相邻的像素在向量里只剩下一个下标，模型并不知道“邻近”有什么特殊意义。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;参数数量迅速膨胀。&lt;/strong&gt; 一张百万像素的图片连接到 1000 个隐藏单元，仅一层就需要约十亿个权重。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;卷积神经网络（Convolutional Neural Network，CNN）的关键不是“多加一种层”，而是把图像的结构写进模型：
-局部像素更可能共同组成纹理或轮廓，同一种特征也可能出现在图片的任何位置。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;卷积神经网络（Convolutional Neural Network，CNN）的关键不是“多加一种层”，而是把图像的结构写进模型： 局部像素更可能共同组成纹理或轮廓，同一种特征也可能出现在图片的任何位置。&lt;/p&gt;</description></item></channel></rss>
