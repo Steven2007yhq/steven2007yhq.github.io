@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">LeNet 数据流和张量形状</title>
+  <desc id="desc">二十八乘二十八灰度图依次经过两个卷积与平均汇聚块，再展平并通过三个全连接层输出十类 logits。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset=".55" stop-color="#172554"/>
+      <stop offset="1" stop-color="#3b0764"/>
+    </linearGradient>
+    <linearGradient id="conv" x1="0" x2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="dense" x1="0" x2="1">
+      <stop offset="0" stop-color="#9333ea"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#94a3b8"/>
+    </marker>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity=".5"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="520" rx="32" fill="url(#bg)"/>
+  <text x="800" y="54" text-anchor="middle" fill="#f8fafc" font-family="Inter, 'Noto Sans SC', sans-serif" font-size="29" font-weight="700">LeNet：空间变小，通道变多，最后完成分类</text>
+
+  <g font-family="Inter, 'Noto Sans SC', sans-serif" text-anchor="middle">
+    <g transform="translate(55 164)" filter="url(#shadow)">
+      <rect width="126" height="180" rx="20" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+      <rect x="28" y="25" width="70" height="92" rx="10" fill="#334155"/>
+      <path d="M48 51h30M43 72h40M49 93h28" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+      <text x="63" y="145" fill="#f8fafc" font-size="17" font-weight="700">输入</text>
+      <text x="63" y="168" fill="#cbd5e1" font-size="15">1×28×28</text>
+    </g>
+
+    <path d="M192 254h43" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g transform="translate(245 132)" filter="url(#shadow)">
+      <rect width="185" height="244" rx="22" fill="url(#conv)"/>
+      <text x="92.5" y="49" fill="#fff" font-size="20" font-weight="700">卷积块 1</text>
+      <text x="92.5" y="86" fill="#ede9fe" font-size="16">Conv 5×5, pad 2</text>
+      <text x="92.5" y="113" fill="#ede9fe" font-size="16">Sigmoid</text>
+      <text x="92.5" y="140" fill="#ede9fe" font-size="16">AvgPool 2×2</text>
+      <path d="M30 165h125" stroke="#c4b5fd" stroke-opacity=".65"/>
+      <text x="92.5" y="197" fill="#fff" font-size="16">6×28×28</text>
+      <text x="92.5" y="223" fill="#fff" font-size="17" font-weight="700">6×14×14</text>
+    </g>
+
+    <path d="M441 254h43" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g transform="translate(494 132)" filter="url(#shadow)">
+      <rect width="185" height="244" rx="22" fill="url(#conv)"/>
+      <text x="92.5" y="49" fill="#fff" font-size="20" font-weight="700">卷积块 2</text>
+      <text x="92.5" y="86" fill="#ede9fe" font-size="16">Conv 5×5</text>
+      <text x="92.5" y="113" fill="#ede9fe" font-size="16">Sigmoid</text>
+      <text x="92.5" y="140" fill="#ede9fe" font-size="16">AvgPool 2×2</text>
+      <path d="M30 165h125" stroke="#c4b5fd" stroke-opacity=".65"/>
+      <text x="92.5" y="197" fill="#fff" font-size="16">16×10×10</text>
+      <text x="92.5" y="223" fill="#fff" font-size="17" font-weight="700">16×5×5</text>
+    </g>
+
+    <path d="M690 254h43" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g transform="translate(743 170)" filter="url(#shadow)">
+      <rect width="125" height="168" rx="20" fill="#0b1220" stroke="#8b5cf6" stroke-width="2"/>
+      <path d="M35 35h55M35 51h55M35 67h55M35 83h55" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
+      <text x="62.5" y="121" fill="#f8fafc" font-size="17" font-weight="700">Flatten</text>
+      <text x="62.5" y="147" fill="#cbd5e1" font-size="16">400</text>
+    </g>
+
+    <path d="M879 254h43" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g transform="translate(932 150)" filter="url(#shadow)">
+      <rect width="195" height="208" rx="22" fill="url(#dense)"/>
+      <text x="97.5" y="50" fill="#fff" font-size="20" font-weight="700">全连接层</text>
+      <g fill="#fff" font-size="18">
+        <text x="97.5" y="94">400 → 120</text>
+        <text x="97.5" y="128">120 → 84</text>
+        <text x="97.5" y="162">84 → 10</text>
+      </g>
+      <text x="97.5" y="191" fill="#fce7f3" font-size="14">中间使用 Sigmoid</text>
+    </g>
+
+    <path d="M1138 254h43" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g transform="translate(1191 164)" filter="url(#shadow)">
+      <rect width="150" height="180" rx="20" fill="#0b1220" stroke="#f472b6" stroke-width="2"/>
+      <g transform="translate(32 27)" fill="#f472b6">
+        <rect x="0" y="68" width="9" height="34" rx="4"/>
+        <rect x="17" y="49" width="9" height="53" rx="4"/>
+        <rect x="34" y="74" width="9" height="28" rx="4"/>
+        <rect x="51" y="15" width="9" height="87" rx="4"/>
+        <rect x="68" y="58" width="9" height="44" rx="4"/>
+        <rect x="85" y="38" width="9" height="64" rx="4"/>
+      </g>
+      <text x="75" y="145" fill="#f8fafc" font-size="17" font-weight="700">10 类 logits</text>
+      <text x="75" y="167" fill="#cbd5e1" font-size="14">服装类别</text>
+    </g>
+
+    <g transform="translate(1382 156)">
+      <rect width="163" height="196" rx="20" fill="#ffffff" fill-opacity=".06" stroke="#475569"/>
+      <text x="81.5" y="38" fill="#c4b5fd" font-size="16" font-weight="700">变化规律</text>
+      <text x="81.5" y="78" fill="#e2e8f0" font-size="15">空间尺寸</text>
+      <text x="81.5" y="102" fill="#fff" font-size="21" font-weight="700">28 → 14 → 5</text>
+      <text x="81.5" y="139" fill="#e2e8f0" font-size="15">通道数量</text>
+      <text x="81.5" y="166" fill="#fff" font-size="21" font-weight="700">1 → 6 → 16</text>
+    </g>
+  </g>
+
+  <g transform="translate(90 440)" font-family="Inter, 'Noto Sans SC', sans-serif">
+    <rect width="1420" height="48" rx="14" fill="#ffffff" fill-opacity=".06"/>
+    <text x="710" y="31" text-anchor="middle" fill="#cbd5e1" font-size="18">卷积编码器保留并压缩空间结构；展平后，分类器把 400 维特征映射为 10 个类别分数。</text>
+  </g>
+</svg>
