@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><meta name=viewport content="width=device-width,initial-scale=1"><link rel=apple-touch-icon sizes=180x180 href=/favicon/apple-touch-icon.png><link rel=icon type=image/png sizes=32x32 href=/favicon/favicon-32x32.png><link rel=icon type=image/png sizes=16x16 href=/favicon/favicon-16x16.png><link rel=manifest href=/favicon/site.webmanifest><link rel=mask-icon href=/favicon/safari-pinned-tab.svg color=#6c63ff><meta name=msapplication-TileColor content="#6c63ff"><meta name=theme-color content="#6c63ff"><title itemprop=name>从薛定谔方程到一维量子谐振子：推导与知识点 | Steve 的博客</title><link rel=canonical href=https://steven2007yhq.github.io/posts/schrodinger-equation-to-1d-harmonic-oscillator/><meta name=description content="从势能、概率幅和拉普拉斯算符讲起，用分离变量法得到定态薛定谔方程，并依次推导无限深势阱与一维量子谐振子的波函数和能级。"><meta name=author content="袁华卿 (Steve)"><meta property="og:title" content="从薛定谔方程到一维量子谐振子：推导与知识点 | Steve 的博客"><meta property="og:description" content="从势能、概率幅和拉普拉斯算符讲起，用分离变量法得到定态薛定谔方程，并依次推导无限深势阱与一维量子谐振子的波函数和能级。"><meta property="og:site_name" content="Steve 的博客"><meta property="og:url" content="https://steven2007yhq.github.io/posts/schrodinger-equation-to-1d-harmonic-oscillator/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:image" content="https://steven2007yhq.github.io/images/og-images/featured-img-placeholder.png"><meta property="og:image:secure_url" content="https://steven2007yhq.github.io/images/og-images/featured-img-placeholder.png"><meta property="article:published_time" content="2026-08-29T00:00:00Z"><meta property="article:modified_time" content="2026-08-29T00:00:00Z"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="从薛定谔方程到一维量子谐振子：推导与知识点 | Steve 的博客"><meta name=twitter:description content="从势能、概率幅和拉普拉斯算符讲起，用分离变量法得到定态薛定谔方程，并依次推导无限深势阱与一维量子谐振子的波函数和能级。"><meta name=twitter:image content="https://steven2007yhq.github.io/images/og-images/featured-img-placeholder.png"><meta itemprop=name content="从薛定谔方程到一维量子谐振子：推导与知识点 | Steve 的博客"><meta name=application-name content="Steve 的博客"><meta name=generator-author content="袁华卿 (Steve)"><link href=https://cdn.jsdelivr.net rel=dns-prefetch><link href=https://cdn.jsdelivr.net rel=preconnect crossorigin=anonymous><link href=/images/site-logo.svg rel=preload as=image fetchpriority=high><style>[x-cloak]{display:none!important}</style><script>localStorage.getItem("color-theme")==="dark"||!("color-theme"in localStorage)&&window.matchMedia("(prefers-color-scheme: dark)").matches?document.documentElement.classList.add("dark"):document.documentElement.classList.remove("dark")</script><link rel=stylesheet href=/css/blog.built.min.75d96e60cd2a39ee779a13852acb86a039dd7d944157a9280a6d5193341085b9.css integrity="sha256-ddluYM0qOe53mhOFKsuGoDndfZRBV6koCm1RkzQQhbk="><script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:!0,processEnvironments:!0},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}}</script><script src=https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js async></script></head><body class="bg-gray-50 dark:bg-gray-950"><div class="top-0 z-50 w-full border-b bg-gray-950 md:sticky border-b-stone-200/10"><div x-data="{ open: false }" class="flex flex-col px-4 mx-auto max-w-screen-xl md:items-center md:justify-between md:flex-row md:px-6 lg:px-8"><div class="flex flex-row justify-between items-center p-4"><a href=/ class="flex items-center text-gray-100 group" aria-label="Steve 的博客"><img src=/images/site-logo.svg width=36 height=36 class="w-9 h-9 transition-opacity group-hover:opacity-60" alt>
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><meta name=viewport content="width=device-width,initial-scale=1"><link rel=apple-touch-icon sizes=180x180 href=/favicon/apple-touch-icon.png><link rel=icon type=image/png sizes=32x32 href=/favicon/favicon-32x32.png><link rel=icon type=image/png sizes=16x16 href=/favicon/favicon-16x16.png><link rel=manifest href=/favicon/site.webmanifest><link rel=mask-icon href=/favicon/safari-pinned-tab.svg color=#6c63ff><meta name=msapplication-TileColor content="#6c63ff"><meta name=theme-color content="#6c63ff"><title itemprop=name>从薛定谔方程到一维量子体系：势阱、隧穿与谐振子 | Steve 的博客</title><link rel=canonical href=https://steven2007yhq.github.io/posts/schrodinger-equation-to-1d-harmonic-oscillator/><meta name=description content="从势能、概率幅和拉普拉斯算符讲起，用分离变量法得到定态薛定谔方程，并列推导无限深势阱、量子隧穿与一维谐振子。"><meta name=author content="袁华卿 (Steve)"><meta property="og:title" content="从薛定谔方程到一维量子体系：势阱、隧穿与谐振子 | Steve 的博客"><meta property="og:description" content="从势能、概率幅和拉普拉斯算符讲起，用分离变量法得到定态薛定谔方程，并列推导无限深势阱、量子隧穿与一维谐振子。"><meta property="og:site_name" content="Steve 的博客"><meta property="og:url" content="https://steven2007yhq.github.io/posts/schrodinger-equation-to-1d-harmonic-oscillator/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:image" content="https://steven2007yhq.github.io/images/og-images/featured-img-placeholder.png"><meta property="og:image:secure_url" content="https://steven2007yhq.github.io/images/og-images/featured-img-placeholder.png"><meta property="article:published_time" content="2026-08-29T00:00:00Z"><meta property="article:modified_time" content="2026-08-29T00:00:00Z"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="从薛定谔方程到一维量子体系：势阱、隧穿与谐振子 | Steve 的博客"><meta name=twitter:description content="从势能、概率幅和拉普拉斯算符讲起，用分离变量法得到定态薛定谔方程，并列推导无限深势阱、量子隧穿与一维谐振子。"><meta name=twitter:image content="https://steven2007yhq.github.io/images/og-images/featured-img-placeholder.png"><meta itemprop=name content="从薛定谔方程到一维量子体系：势阱、隧穿与谐振子 | Steve 的博客"><meta name=application-name content="Steve 的博客"><meta name=generator-author content="袁华卿 (Steve)"><link href=https://cdn.jsdelivr.net rel=dns-prefetch><link href=https://cdn.jsdelivr.net rel=preconnect crossorigin=anonymous><link href=/images/site-logo.svg rel=preload as=image fetchpriority=high><style>[x-cloak]{display:none!important}</style><script>localStorage.getItem("color-theme")==="dark"||!("color-theme"in localStorage)&&window.matchMedia("(prefers-color-scheme: dark)").matches?document.documentElement.classList.add("dark"):document.documentElement.classList.remove("dark")</script><link rel=stylesheet href=/css/blog.built.min.75d96e60cd2a39ee779a13852acb86a039dd7d944157a9280a6d5193341085b9.css integrity="sha256-ddluYM0qOe53mhOFKsuGoDndfZRBV6koCm1RkzQQhbk="><script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:!0,processEnvironments:!0},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}}</script><script src=https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js async></script></head><body class="bg-gray-50 dark:bg-gray-950"><div class="top-0 z-50 w-full border-b bg-gray-950 md:sticky border-b-stone-200/10"><div x-data="{ open: false }" class="flex flex-col px-4 mx-auto max-w-screen-xl md:items-center md:justify-between md:flex-row md:px-6 lg:px-8"><div class="flex flex-row justify-between items-center p-4"><a href=/ class="flex items-center text-gray-100 group" aria-label="Steve 的博客"><img src=/images/site-logo.svg width=36 height=36 class="w-9 h-9 transition-opacity group-hover:opacity-60" alt>
 <span class="ml-3 text-xl font-black tracking-tight grad-text">Steve 的博客</span>
 </a><button class="p-1 text-gray-200 rounded-lg md:hidden focus:outline-none focus:ring-2 focus:ring-primary-500" @click="open = !open" :aria-expanded=open aria-label=打开导航菜单 aria-controls=menuItems>
 <svg fill="currentColor" viewBox="0 0 20 20" class="w-6 h-6"><path x-show="!open" fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4A1 1 0 013 5zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/><path x-show="open" x-cloak="" fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414.0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button></div><nav id=menuItems x-cloak :class="{'flex': open, 'hidden': !open}" class="flex-col flex-grow hidden pb-4 text-gray-200 md:pb-0 md:flex md:justify-end md:flex-row md:items-center"><a class="px-4 py-2 mt-2 text-sm font-semibold rounded-lg transition-colors md:mt-0 md:ml-2 bx-hover" href=/posts/>文章</a>
@@ -9,18 +9,18 @@
 <a class="px-4 py-2 mt-2 text-sm font-semibold rounded-lg transition-colors md:mt-0 md:ml-2 bx-hover-2" href=https://github.com/Steven2007yhq rel="me noopener" target=_blank>GitHub</a>
 <button id=theme-toggle type=button aria-label="切换深色 / 浅色模式" class="p-2 mt-2 text-sm text-gray-400 rounded-lg transition-colors md:mt-0 md:ml-2 hover:text-white hover:bg-primary-600 focus:outline-none focus:ring-primary-300">
 <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001.0 1010.586 10.586z"/></svg>
-<svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1A1 1 0 119 4V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707A1 1 0 1113.536 5.05l.707-.707a1 1 0 011.414.0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707A1 1 0 004.343 5.757l.707.707zm1.414 8.486-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"/></svg></button></nav></div></div><article><header class=bx-header><div class="px-6 py-16 mx-auto max-w-5xl text-center"><h1 class="text-4xl font-black text-white md:text-5xl">从薛定谔方程到一维量子谐振子：推导与知识点</h1><div class="flex flex-wrap gap-x-3 gap-y-1 justify-center mt-6 text-sm text-white/90"><span>袁华卿 (Steve)</span>
+<svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1A1 1 0 119 4V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707A1 1 0 1113.536 5.05l.707-.707a1 1 0 011.414.0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707A1 1 0 004.343 5.757l.707.707zm1.414 8.486-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"/></svg></button></nav></div></div><article><header class=bx-header><div class="px-6 py-16 mx-auto max-w-5xl text-center"><h1 class="text-4xl font-black text-white md:text-5xl">从薛定谔方程到一维量子体系：势阱、隧穿与谐振子</h1><div class="flex flex-wrap gap-x-3 gap-y-1 justify-center mt-6 text-sm text-white/90"><span>袁华卿 (Steve)</span>
 <span aria-hidden=true>&#183;</span>
 <time datetime=2026-08-29T00:00:00Z>2026年08月29日</time>
 <span aria-hidden=true>&#183;</span>
-<span>约 7 分钟</span>
+<span>约 9 分钟</span>
 <span aria-hidden=true>&#183;</span>
 <span>学习笔记</span></div></div></header><div class="px-6 pt-10 pb-10 mx-auto prose dark:text-white"><p>初看薛定谔方程，它把复数、概率、偏微分和能量算符都压进了同一个式子：</p>\[
 i\hbar\frac{\partial \Psi(\mathbf r,t)}{\partial t}
 {}={}
 \left[-\frac{\hbar^2}{2m}\nabla^2+V(\mathbf r,t)\right]
 \Psi(\mathbf r,t).
-\]<p>但它的核心意思并不复杂：<strong>当前的量子态和系统的能量规则，共同决定下一时刻的量子态。</strong> 本文从各个符号的含义开始，沿着下面这条路线逐步推导：</p><blockquote><p>含时薛定谔方程 → 定态薛定谔方程 → 无限深势阱 → 一维量子谐振子</p></blockquote><h2 id=1-薛定谔方程中的每一项>1. 薛定谔方程中的每一项</h2><p>把哈密顿算符记作 \(\hat H\)，含时薛定谔方程可以简写成</p>\[
+\]<p>但它的核心意思并不复杂：<strong>当前的量子态和系统的能量规则，共同决定下一时刻的量子态。</strong> 本文从各个符号的含义开始，沿着下面这条路线逐步推导：</p><blockquote><p>含时薛定谔方程 → 定态薛定谔方程 → 无限深势阱、量子隧穿、一维谐振子</p></blockquote><h2 id=1-薛定谔方程中的每一项>1. 薛定谔方程中的每一项</h2><p>把哈密顿算符记作 \(\hat H\)，含时薛定谔方程可以简写成</p>\[
 i\hbar\frac{\partial\Psi}{\partial t}=\hat H\Psi,
 \qquad
 \hat H=-\frac{\hbar^2}{2m}\nabla^2+V.
@@ -131,7 +131,56 @@ E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}
 },
 \qquad
 \boxed{E_1=\frac{h^2}{8mL^2}}.
-\]<p>这说明受限粒子的能量不是连续的，而只能取一系列离散值。势阱越窄，能级间隔越大。</p><h2 id=5-示例二一维量子谐振子>5. 示例二：一维量子谐振子</h2><p>经典简谐振子的恢复力为 \(F=-m\omega^2x\)，对应的势能为</p>\[
+\]<p>这说明受限粒子的能量不是连续的，而只能取一系列离散值。势阱越窄，能级间隔越大。</p><h2 id=5-示例二有限势垒与量子隧穿>5. 示例二：有限势垒与量子隧穿</h2><p>无限深势阱的边界完全不可穿透。如果把无穷高的边界换成一个有限高度、有限宽度的势垒，薛定谔方程会给出经典力学没有的结果：即使粒子能量低于势垒，波函数仍能延伸到势垒另一侧。</p><p>设一维矩形势垒为</p>\[
+V(x)=
+\begin{cases}
+0,&x\lt0,\\
+V_0,&0\le x\le a,\\
+0,&x\gt a,
+\end{cases}
+\qquad E\lt V_0.
+\]<p>经典粒子无法进入 \(E\lt V_0\) 的区域；量子粒子则必须在三个区域分别求解波函数，再用边界条件把解连接起来。</p><h3 id=51-势垒左侧内部和右侧>5.1 势垒左侧、内部和右侧</h3><p>势垒左侧 \(x\lt0\) 的波函数为</p>\[
+\psi_{\mathrm I}(x)
+{}={}
+Ae^{ikx}+Be^{-ikx},
+\qquad
+k=\frac{\sqrt{2mE}}{\hbar}.
+\]<p>其中 \(Ae^{ikx}\) 是向右传播的入射波，\(Be^{-ikx}\) 是向左传播的反射波。</p><p>势垒内部满足</p>\[
+-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}
++V_0\psi=E\psi.
+\]<p>定义</p>\[
+\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar},
+\]<p>则势垒内部的解为</p>\[
+\psi_{\mathrm{II}}(x)
+{}={}
+Ce^{\kappa x}+De^{-\kappa x}.
+\]<p>这里的波函数不再振荡，而是呈指数变化。关键在于：只要势垒宽度有限，波函数在势垒内通常不会立刻降为零。</p><p>势垒右侧 \(x\gt a\) 只保留向右传播的透射波：</p>\[
+\psi_{\mathrm{III}}(x)=Fe^{ikx}.
+\]<p>之所以没有向左传播项，是因为假设右侧没有另一个粒子波入射。</p><h3 id=52-边界条件与透射率>5.2 边界条件与透射率</h3><p>在 \(x=0\) 和 \(x=a\) 两个边界上，波函数及其一阶导数都必须连续：</p>\[
+\begin{aligned}
+\psi_{\mathrm I}(0)&=\psi_{\mathrm{II}}(0),\\
+\psi'_{\mathrm I}(0)&=\psi'_{\mathrm{II}}(0),\\
+\psi_{\mathrm{II}}(a)&=\psi_{\mathrm{III}}(a),\\
+\psi'_{\mathrm{II}}(a)&=\psi'_{\mathrm{III}}(a).
+\end{aligned}
+\]<p>联立这四个方程，可以求出反射振幅和透射振幅。由于势垒左右两侧的波数相同，透射率为</p>\[
+T=\frac{|F|^2}{|A|^2}.
+\]<p>最终得到</p>\[
+\boxed{
+T=
+\left[
+1+
+\frac{V_0^2\sinh^2(\kappa a)}
+{4E(V_0-E)}
+\right]^{-1}
+}.
+\]<p>虽然 \(E\lt V_0\)，但 \(T\) 并不等于零，因此粒子有一定概率出现在势垒另一侧。这就是<strong>量子隧道效应</strong>。</p><p>当势垒较厚，即 \(\kappa a\gg1\) 时，透射率近似为</p>\[
+\boxed{
+T\approx
+\frac{16E(V_0-E)}{V_0^2}
+e^{-2\kappa a}
+}.
+\]<p>指数因子说明，隧穿概率对势垒参数极其敏感：势垒越宽、越高，或者粒子质量越大，隧穿概率都会迅速减小。</p><h3 id=53-隧穿没有违反能量守恒>5.3 隧穿没有违反能量守恒</h3><p>粒子并不是暂时“借来”能量翻过势垒。透射后测得的能量仍然是 \(E\)，整个过程中能量守恒。隧穿发生的原因是波函数在经典禁区中指数衰减但不立即为零，从而在势垒另一侧留下非零概率幅。</p><p>电子质量很小，所以隧穿效应在微观尺度上非常重要；宏观物体质量巨大，指数中的 \(\sqrt m\) 会让隧穿概率小到无法观察。放射性 \(\alpha\) 衰变、扫描隧道显微镜、隧道二极管以及恒星中的核聚变都与隧穿有关。</p><p>与无限深势阱和谐振子不同，矩形势垒主要是一个<strong>散射问题</strong>：我们关心的是粒子被反射或透射的概率，而不是只寻找束缚态能级。</p><h2 id=6-示例三一维量子谐振子>6. 示例三：一维量子谐振子</h2><p>经典简谐振子的恢复力为 \(F=-m\omega^2x\)，对应的势能为</p>\[
 V(x)=\frac12m\omega^2x^2.
 \]<p>因此哈密顿算符为</p>\[
 \hat H
@@ -139,7 +188,7 @@ V(x)=\frac12m\omega^2x^2.
 \frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2,
 \qquad
 \hat p=-i\hbar\frac{d}{dx}.
-\]<p>直接求解相应的二阶微分方程会引出 Hermite 多项式。升降算符方法能够更清楚地展示能级为什么等间隔。</p><h3 id=51-定义升降算符>5.1 定义升降算符</h3><p>定义湮灭算符 \(\hat a\) 和产生算符 \(\hat a^\dagger\)：</p>\[
+\]<p>直接求解相应的二阶微分方程会引出 Hermite 多项式。升降算符方法能够更清楚地展示能级为什么等间隔。</p><h3 id=61-定义升降算符>6.1 定义升降算符</h3><p>定义湮灭算符 \(\hat a\) 和产生算符 \(\hat a^\dagger\)：</p>\[
 \hat a
 {}={}
 \sqrt{\frac{m\omega}{2\hbar}}\,\hat x
@@ -171,7 +220,7 @@ E_n=\hbar\omega\left(n+\frac12\right)
 \qquad n=0,1,2,\ldots
 \]<p>相邻能级的间隔恒为</p>\[
 E_{n+1}-E_n=\hbar\omega.
-\]<h3 id=52-推导基态波函数>5.2 推导基态波函数</h3><p>基态是最低能量状态。如果再用 \(\hat a\) 降低一次能量，就会得到比最低能量更低的状态，这是不允许的。因此基态必须满足</p>\[
+\]<h3 id=62-推导基态波函数>6.2 推导基态波函数</h3><p>基态是最低能量状态。如果再用 \(\hat a\) 降低一次能量，就会得到比最低能量更低的状态，这是不允许的。因此基态必须满足</p>\[
 \hat a\psi_0(x)=0.
 \]<p>把动量算符 \(\hat p=-i\hbar\,d/dx\) 代入 \(\hat a\)：</p>\[
 \left(
@@ -209,7 +258,7 @@ A=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}.
 }.
 \]<p>基态能量不是零，而是</p>\[
 \boxed{E_0=\frac12\hbar\omega}.
-\]<p>这称为<strong>零点能</strong>。如果基态能量为零，粒子的位置和动量都必须完全确定为零，这会违反海森堡不确定性关系。因此即使处于最低能量状态，量子谐振子也仍然存在不可消除的涨落。</p><h3 id=53-激发态波函数>5.3 激发态波函数</h3><p>反复使用产生算符可以从基态得到全部激发态：</p>\[
+\]<p>这称为<strong>零点能</strong>。如果基态能量为零，粒子的位置和动量都必须完全确定为零，这会违反海森堡不确定性关系。因此即使处于最低能量状态，量子谐振子也仍然存在不可消除的涨落。</p><h3 id=63-激发态波函数>6.3 激发态波函数</h3><p>反复使用产生算符可以从基态得到全部激发态：</p>\[
 |n\rangle
 {}={}
 \frac{(\hat a^\dagger)^n}{\sqrt{n!}}|0\rangle.
@@ -226,8 +275,9 @@ H_n\left(\sqrt{\frac{m\omega}{\hbar}}x\right)
 \Psi_n(x,t)=\psi_n(x)e^{-iE_nt/\hbar}.
 \]<p>第 \(n\) 个波函数具有 \(n\) 个节点，并满足奇偶性</p>\[
 \psi_n(-x)=(-1)^n\psi_n(x).
-\]<h2 id=6-无限深势阱与谐振子的比较>6. 无限深势阱与谐振子的比较</h2><table><thead><tr><th>特征</th><th>无限深势阱</th><th>一维谐振子</th></tr></thead><tbody><tr><td>势能</td><td>阱内为零，边界处无穷大</td><td>\(V(x)=m\omega^2x^2/2\)</td></tr><tr><td>量子数</td><td>\(n=1,2,3,\ldots\)</td><td>\(n=0,1,2,\ldots\)</td></tr><tr><td>能级</td><td>\(E_n\propto n^2\)</td><td>\(E_n=\hbar\omega(n+1/2)\)</td></tr><tr><td>能级间隔</td><td>随 \(n\) 增大</td><td>恒为 \(\hbar\omega\)</td></tr><tr><td>基态形状</td><td>半个正弦波</td><td>高斯函数</td></tr><tr><td>基态能量</td><td>\(h^2/(8mL^2)\)</td><td>\(\hbar\omega/2\)</td></tr></tbody></table><p>两种体系虽然势能完全不同，却揭示了同一个核心事实：<strong>边界条件和可归一化条件会筛选出允许的波函数，从而使能量量子化。</strong></p><h2 id=7-核心知识点总结>7. 核心知识点总结</h2><ol><li>波函数是概率幅，\(|\Psi|^2\) 才是概率密度。</li><li>\(V\) 是势能函数；不同的势能对应不同的量子体系。</li><li>\(\nabla^2\) 是拉普拉斯算符，在一维中就是对 \(x\) 求二阶导数。</li><li>当势能不随时间变化时，可以用分离变量法得到 \(\hat H\psi=E\psi\)。</li><li>定态的概率密度不随时间变化，但波函数仍带有相位因子 \(e^{-iEt/\hbar}\)。</li><li>无限深势阱的边界条件给出正弦波本征态和 \(E_n\propto n^2\) 的离散能级。</li><li>一维谐振子的升降算符给出等间隔能级 \(E_n=\hbar\omega(n+1/2)\)。</li><li>谐振子基态是高斯波函数，并具有不可消除的零点能 \(\hbar\omega/2\)。</li></ol><p>从数学角度看，求解定态薛定谔方程就是求哈密顿算符的本征函数和本征值；从物理角度看，它是在寻找一个量子体系允许存在的稳定状态及其能量。</p></div><div class="flex flex-wrap gap-2 px-6 pb-10 mx-auto max-w-3xl"><a href=/tags/%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6/ class=bx-chip>#量子力学</a>
+\]<h2 id=7-三种一维量子体系的并列比较>7. 三种一维量子体系的并列比较</h2><table><thead><tr><th>特征</th><th>无限深势阱</th><th>有限矩形势垒</th><th>一维谐振子</th></tr></thead><tbody><tr><td>问题类型</td><td>束缚态</td><td>散射问题</td><td>束缚态</td></tr><tr><td>势能</td><td>阱内为零，边界处无穷大</td><td>宽度 \(a\)、高度 \(V_0\)</td><td>\(V(x)=m\omega^2x^2/2\)</td></tr><tr><td>关键条件</td><td>边界处 \(\psi=0\)</td><td>\(\psi\) 与 \(\psi'\) 在边界连续</td><td>波函数可归一化</td></tr><tr><td>典型波函数</td><td>阱内为正弦波</td><td>势垒内指数衰减</td><td>高斯函数乘 Hermite 多项式</td></tr><tr><td>核心结果</td><td>\(E_n\propto n^2\)</td><td>\(E\lt V_0\) 时仍有 \(T\gt0\)</td><td>\(E_n=\hbar\omega(n+1/2)\)</td></tr><tr><td>代表性尺度</td><td>\(E_1=h^2/(8mL^2)\)</td><td>\(T\propto e^{-2\kappa a}\)</td><td>\(E_0=\hbar\omega/2\)</td></tr></tbody></table><p>三种体系展示了薛定谔方程的两类典型任务。无限深势阱和谐振子要求波函数可归一化，由此筛选出离散能级；有限势垒则通过连接入射波、反射波和透射波，给出经典禁区中的非零穿透概率。</p><h2 id=8-核心知识点总结>8. 核心知识点总结</h2><ol><li>波函数是概率幅，\(|\Psi|^2\) 才是概率密度。</li><li>\(V\) 是势能函数；不同的势能对应不同的量子体系。</li><li>\(\nabla^2\) 是拉普拉斯算符，在一维中就是对 \(x\) 求二阶导数。</li><li>当势能不随时间变化时，可以用分离变量法得到 \(\hat H\psi=E\psi\)。</li><li>定态的概率密度不随时间变化，但波函数仍带有相位因子 \(e^{-iEt/\hbar}\)。</li><li>无限深势阱的边界条件给出正弦波本征态和 \(E_n\propto n^2\) 的离散能级。</li><li>有限势垒内的波函数指数衰减但不立即为零，因此即使 \(E\lt V_0\)，透射率仍可能非零。</li><li>隧穿概率随势垒宽度、高度和粒子质量增大而指数下降，但不违反能量守恒。</li><li>一维谐振子的升降算符给出等间隔能级 \(E_n=\hbar\omega(n+1/2)\)。</li><li>谐振子基态是高斯波函数，并具有不可消除的零点能 \(\hbar\omega/2\)。</li></ol><p>从数学角度看，求解定态薛定谔方程就是求哈密顿算符的本征函数和本征值；从物理角度看，它是在寻找一个量子体系允许存在的稳定状态及其能量。</p></div><div class="flex flex-wrap gap-2 px-6 pb-10 mx-auto max-w-3xl"><a href=/tags/%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6/ class=bx-chip>#量子力学</a>
 <a href=/tags/%E8%96%9B%E5%AE%9A%E8%B0%94%E6%96%B9%E7%A8%8B/ class=bx-chip>#薛定谔方程</a>
+<a href=/tags/%E9%87%8F%E5%AD%90%E9%9A%A7%E7%A9%BF/ class=bx-chip>#量子隧穿</a>
 <a href=/tags/%E4%B8%80%E7%BB%B4%E8%B0%90%E6%8C%AF%E5%AD%90/ class=bx-chip>#一维谐振子</a>
 <a href=/tags/%E6%97%A0%E9%99%90%E6%B7%B1%E5%8A%BF%E9%98%B1/ class=bx-chip>#无限深势阱</a>
 <a href=/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/ class=bx-chip>#学习笔记</a></div><nav class="grid gap-4 px-6 pb-20 mx-auto max-w-3xl sm:grid-cols-2" aria-label=上下篇导航><a href=/posts/cnn-from-convolution-to-lenet/ class="p-5 bg-white rounded-lg shadow dark:bg-gray-900 lift"><span class="text-sm bx-text">&larr; 上一篇</span>
